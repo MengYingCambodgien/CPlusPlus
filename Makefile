@@ -1,7 +1,7 @@
-target = it_science
+target = write_data
 dependency = 
 
-CXX = g++
+CXX = g++ -std=c++26
 
 create: $(target).cpp $(addsuffix .cpp, $(dependency))
 	@$(CXX) $^ -o $(basename $<).exe && $(basename $<).exe
