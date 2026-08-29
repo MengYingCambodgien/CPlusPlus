@@ -9,6 +9,9 @@ create: $(target).cpp $(addsuffix .cpp, $(dependency))
 commit: $(target).cpp $(addsuffix .cpp, $(dependency)) $(addsuffix .h, $(dependency))
 	git add $^ Makefile && git commit -m "update"
 
+commit_all:
+	git add --all && git commit -m "update"
+
 .PHONY: clean
 clean: 
 	$(if $(wildcard *.exe), del /F /Q *.exe)
