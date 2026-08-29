@@ -1,4 +1,4 @@
-target = write_data
+target = automate_km
 dependency = 
 
 CXX = g++ -std=c++26
@@ -13,4 +13,4 @@ commit: $(target).cpp $(addsuffix .cpp, $(dependency))
 
 .PHONY: clean
 clean: 
-	@$(if $(wildcard *.exe), del /F /Q *.exe)
+	$(if $(wildcard *.exe), del /F /Q *.exe)
