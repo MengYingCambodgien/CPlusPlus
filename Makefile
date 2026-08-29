@@ -6,10 +6,8 @@ CXX = g++ -std=c++26
 create: $(target).cpp $(addsuffix .cpp, $(dependency))
 	@$(CXX) $^ -o executable_files/$(basename $<).exe && cd executable_files && $(basename $<).exe && cd ..
 
-commit: $(target).cpp $(addsuffix .cpp, $(dependency))
+commit: $(target).cpp $(addsuffix .cpp, $(dependency)) $(addsuffix .h, $(dependency))
 	git add $^ Makefile && git commit -m "update"
-
-
 
 .PHONY: clean
 clean: 
