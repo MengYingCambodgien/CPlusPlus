@@ -1,6 +1,6 @@
 #include <iostream>
-#include <typeinfo>
 #include <string>
+#include <type_traits>
 
 using namespace std;
 
@@ -33,7 +33,9 @@ class ArrayList{
                     break;
                 }
             }
+
             if(target == -1) return;
+
             T* tmp = new T[size - 1];
             unsigned int tmpIndex = 0;
             for(int i = 0; i < size; i++){
@@ -57,7 +59,7 @@ class ArrayList{
             ((arr[i++] = args), ...);
         }
 
-        ArrayList(const ArrayList& other) {
+        ArrayList(const ArrayList  other) {
             size = other.size;
             if (other.arr) {
                 arr = new T[size];
@@ -71,16 +73,6 @@ class ArrayList{
             delete[] arr;
         }
 
-        const int getTypeID(){
-            if(typeid(T) == typeid(int))    return 1;
-            if(typeid(T) == typeid(float))  return 2;
-            if(typeid(T) == typeid(double)) return 3;
-            if(typeid(T) == typeid(bool))   return 4;
-            if(typeid(T) == typeid(char))   return 5;
-            if(typeid(T) == typeid(string)) return 6;
-                                            return 0;
-        }
-
         const int getSize(){
             return size;
         }
@@ -88,7 +80,6 @@ class ArrayList{
         const T* getArray() {
             return arr;
         }
-
 
         //contain function return the amount of specific existed instances
         //@param arg is a required parameter to search
@@ -137,7 +128,9 @@ class ArrayList{
             (s_pop(args), ...);
         }
 
-        void omitByIndex(const int index){
+        //omitByIndex function is to remove element by given index
+        void omitByIndex(const unsigned int index){
+            if(index >= size) return;
             T* tmp = new T[size - 1];
             int tmp_index = 0;
             for(int i = 0; i < size; i++){
@@ -160,6 +153,13 @@ class ArrayList{
         * @warning Define its arguments correctly to its type!
         */
         void sort(const bool ascending = true, const int manipulation = 0){
+
+            if constexpr (std::is_class_v<T>) {
+                //this one needs to be implemented by lambda function.
+                cout << "Can't perform sorting class/struct type." << endl;
+                return;
+            };
+
             for(int i = 0; i < size - 1; i++){
                 for(int j = 0; j < size - i - 1; j++){
                     
@@ -171,7 +171,7 @@ class ArrayList{
                             if (arr[j] > arr[j + 1]) shouldSwap = true;
                         }
                         // 2. String-specific manipulations guarded by C++17 compile-time checks
-                        if constexpr (std::is_same_v<T, std::string>) {
+                        if constexpr (is_same_v<T, string>) {
                             if(manipulation == 1) { // Sort by first character ASCII value
                                 if(int(arr[j][0]) > int(arr[j + 1][0])) shouldSwap = true;
                             }
@@ -228,28 +228,83 @@ ostream& operator<<(ostream& output, const ArrayList<C>& arr){
     }
     output << " ]";
     return output;
-}
+};
 
 int main(){
-    ArrayList<int> b;
-    ArrayList<string> c = {"hello", "yes", "ok"};
-    cout << c << endl;
-    b.append(43, 45, 90, 34, 23);
-    b.replace(43, 90);
-    
-    ArrayList<string> str;
-    str.append("Mengying", "Hello");
-    
-    cout << "Original: " << b << endl;
-    cout << "Original: " << str << endl;
-    b.sort(true, 0);
-    str.sort(true, 2);
-    cout << "Sorted:   " << b << endl;
-    cout << "Sorted:   " << str << endl;
-    str.pop("Hello");
-    b.pop(43);
-    cout << "Deleted:   " << str << endl;
-    cout << "Deleted:   " << b << endl;
+    //assign and output
+    // ArrayList<int> a(78, 90, 34);
+    // cout << "output a :";
+    // cout << a << endl;
+
+    // ArrayList<bool> b(true, false, true, false);
+    // cout << "output b :";
+    // cout << b << endl;
+
+    // ArrayList<string> c("MengYing", "MengHong", "MengLy");
+    // cout << "output c :";
+    // cout << c << endl;
+
+    // ArrayList<int> a1(a);
+    // cout << "output a1 : " << a1 << endl;
+    // ArrayList<int> a2; a2 = a1;
+    // cout << "output a2 : " << a2 << endl;
+
+    // //append
+    // ArrayList<int> d;
+    // cout << "previous : " << d << endl;
+    // d.append(45, 67, 90);
+    // cout << "After : " << d << endl;
+
+    // ArrayList<string> e;
+    // cout << "previous : " << e << endl;
+    // e.append("Hello", "Good");
+    // cout << "After : " << e << endl;
+
+    // //pop
+    // ArrayList<int> f(56, 90, 23, 45);
+    // cout << "previous : " << f << endl;
+    // f.pop(56, 23);
+    // cout << "After : " << f << endl;
+
+    // ArrayList<string> g("Wow", "Said", "Bulleyes");
+    // cout << "previous : " << g << endl;
+    // g.pop("Wow", "Said");
+    // cout << "After : " << g << endl;
+
+    // //indexOf
+    // ArrayList<string> h("Wow", "Said", "Bulleyes");
+    // cout << h << endl;
+    // cout << "index : " << h.indexOf("Wow") << endl;
+
+    // ArrayList<int> j(90, 34, 45);
+    // cout << "previous : " << j << endl;
+    // cout << "index : " << j.indexOf(34) << endl;
+
+    // //omitByIndex
+    // ArrayList<int> k(90, 34, 45);
+    // cout << "previous : " << k << endl;
+    // k.omitByIndex(1);
+    // cout << "After : " << k << endl;
+
+    // ArrayList<string> l("Wow", "Said", "Bulleyes");
+    // cout << "previous : " << l << endl;
+    // l.omitByIndex(2);
+    // cout << "After : " << l << endl;
+
+    // //sort
+    // ArrayList<int> m(90, 34, 45);
+    // cout << "previous : " << m << endl;
+    // m.sort();
+    // cout << "After : " << m << endl;
+
+    // ArrayList<string> n("Wow", "Said", "Bulleyes");
+    // cout << "previous : " << n << endl;
+    // n.sort(false, 1);
+    // cout << "After : " << n << endl;
+
+    // cout << "previous : " << n << endl;
+    // n.sort(false, 2);
+    // cout << "After : " << n << endl;
 
     return 0;
 }
