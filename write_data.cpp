@@ -12,7 +12,7 @@ void writeF(const string& str, const string& source){
 void readF(const string& source) {
     ifstream read;
     read.open(source);
-    
+
     if(read.fail() && !read.good()){
         cerr << "Couldn't find the file or file is corrupted!" << endl;
         return;
@@ -24,7 +24,7 @@ void readF(const string& source) {
 }
 
 int main(){
-    string path = "sources/testfile.txt";
+    string path = "../sources/testfile.txt";
     writeF("Hello World!", path);
     readF(path);
     return 0;

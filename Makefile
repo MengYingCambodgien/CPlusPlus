@@ -4,7 +4,7 @@ dependency =
 CXX = g++ -std=c++26
 
 create: $(target).cpp $(addsuffix .cpp, $(dependency))
-	@$(CXX) $^ -o $(basename $<).exe && $(basename $<).exe
+	@$(CXX) $^ -o executable_files/$(basename $<).exe && cd executable_files && $(basename $<).exe && cd ..
 
 commit: $(target).cpp $(addsuffix .cpp, $(dependency))
 	git add $^ Makefile && git commit -m "update"
